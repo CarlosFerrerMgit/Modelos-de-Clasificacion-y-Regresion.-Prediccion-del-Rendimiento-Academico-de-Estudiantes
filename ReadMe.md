@@ -19,27 +19,27 @@ El objetivo de este proyecto es desarrollar un flujo completo de **Machine Learn
 Proyecto/
 ├── data/
 │   ├── raw/
-│   │   └── dataset_estudiantes.csv        # Conjunto de datos original (1.000 registros, 11 columnas)
+│   │   └── dataset_estudiantes.csv          # Conjunto de datos original (1.000 registros, 11 columnas)
 │   └── processed/
-│       ├── estudiantes_eda.csv            # Dataset auditado tras el análisis exploratorio
-│       ├── df_regresion.csv               # Datos limpios, codificados y escalados para regresión
-│       └── df_clasificacion.csv           # Datos limpios, codificados y escalados para clasificación
+│       ├── estudiantes_eda.csv              # Dataset auditado tras el análisis exploratorio
+│       ├── df_regresion.csv                 # Datos limpios, codificados y escalados para regresión
+│       └── df_clasificacion.csv             # Datos limpios, codificados y escalados para clasificación
 ├── figuras/
-│   ├── 01_MatrizdeCorrelación.png         # Mapa de calor de correlaciones numéricas (EDA)
-│   ├── 02_GestióndeOutliers.png           # Diagramas de caja para evaluación de valores atípicos
-│   ├── 03_RegresiónLineal.png             # Comparativa de valores reales vs. predichos
-│   ├── 04_CaracterisiticasImportantes.png # Peso de las variables en el modelo de regresión
-│   ├── 05_MatrixdeConfusión.png           # Matriz de confusión del modelo de clasificación
+│   ├── 01_MatrizdeCorrelación.png           # Mapa de calor de correlaciones numéricas (EDA)
+│   ├── 02_GestióndeOutliers.png             # Diagramas de caja para evaluación de valores atípicos
+│   ├── 03_RegresiónLineal.png               # Comparativa de valores reales vs. predichos
+│   ├── 04_CaracterisiticasImportantes.png   # Peso de las variables en el modelo de regresión
+│   ├── 05_MatrixdeConfusión.png             # Matriz de confusión del modelo de clasificación
 │   └── 06_CaracteristicasenlaRegrasiónL.png # Variables más influyentes en la regresión logística
 ├── modelos/
-│   ├── modelo_regresion.pkl               # Modelo ganador de regresión serializado
-│   └── modelo_clasificacion.pkl           # Modelo ganador de clasificación serializado
+│   ├── modelo_regresion.pkl                 # Modelo ganador de regresión serializado
+│   └── modelo_clasificacion.pkl             # Modelo ganador de clasificación serializado
 ├── notebooks/
-│   ├── 01_EDA.ipynb                       # Análisis exploratorio de datos
-│   ├── 02_Preprocesamiento.ipynb          # Limpieza, imputación, codificación y escalado
-│   ├── 03_Regresion.ipynb                 # Entrenamiento y validación de modelos de regresión
-│   └── 04_Clasificacion.ipynb             # Entrenamiento y validación de modelos de clasificación
-└── README.md                              # Informe técnico del proyecto
+│   ├── 01_EDA.ipynb                         # Análisis exploratorio de datos
+│   ├── 02_Preprocesamiento.ipynb            # Limpieza, imputación, codificación y escalado
+│   ├── 03_Regresion.ipynb                   # Entrenamiento y validación de modelos de regresión
+│   └── 04_Clasificacion.ipynb               # Entrenamiento y validación de modelos de clasificación
+└── README.md                                # Informe técnico del proyecto
 ```
 
 ## 📊 3. Descripción del Conjunto de Datos
@@ -64,10 +64,10 @@ El dataset consta de **1.000 observaciones** y **11 variables** (9 predictoras y
 
 Durante la fase exploratoria se auditó la calidad del dato y las relaciones principales entre variables:
 
-- **Integridad de los datos:** No se detectaron filas duplicadas, conservando el 100% de la muestra.
-- **Identificación de valores nulos:** Se localizaron nulos en tres columnas: `horas_sueno` (15%), `horario_estudio_preferido` (10%) y `estilo_aprendizaje` (5%). Las variables objetivo están completas.
-- **Factores asociados al rendimiento:** La nota final media se sitúa en **71,44 puntos**. Las variables con mayor correlación lineal positiva respecto a `nota_final` son las **horas de estudio semanal** ($r = 0.51$), la **nota anterior** ($r = 0.47$) y la **tasa de asistencia** ($r = 0.32$).
-- **Desbalanceo de clases:** En la variable `aprobado`, el **89,8%** de los estudiantes aprueba frente a un **10,2%** de suspensos. Este hallazgo condiciona directamente la estrategia de partición y evaluación en el modelo de clasificación.
+- No se detectaron filas duplicadas, conservando el 100% de la muestra.
+- Se localizaron nulos en tres columnas: `horas_sueno` (15%), `horario_estudio_preferido` (10%) y `estilo_aprendizaje` (5%). Las variables objetivo están completas.
+- La nota final media se sitúa en **71,44 puntos**. Las variables con mayor correlación lineal positiva respecto a `nota_final` son las **horas de estudio semanal** ($r = 0.51$), la **nota anterior** ($r = 0.47$) y la **tasa de asistencia** ($r = 0.32$).
+- En la variable `aprobado`, el **89,8%** de los estudiantes aprueba frente a un **10,2%** de suspensos. Este hallazgo condiciona directamente la estrategia de partición y evaluación en el modelo de clasificación.
 
 ![Matriz de Correlación](figuras/01_MatrizdeCorrelación.png)
 
@@ -140,14 +140,14 @@ El modelo ganador se reentrenó y exportó en `modelos/modelo_clasificacion.pkl`
 
 ## 🎯 8. Conclusiones
 
-**Impacto directo de los hábitos observables en el rendimiento:**
+**Impacto directo de los hábitos observables en el rendimiento**
    - Los resultados demuestran que el esfuerzo semanal (`horas_estudio_semanal`), la constancia (`tasa_asistencia`) y la base académica previa (`nota_anterior`) son los factores que más determinan tanto la nota numérica como la probabilidad de aprobar. Por el contrario, variables demográficas como la edad apenas tienen incidencia.
 
 **Complementariedad de ambos modelos para la gestión educativa:**
    - **Modelo de Regresión (`MAE = 5.84` puntos):** Permite simular escenarios de mejora (por ejemplo, estimar cuántos puntos puede subir un estudiante si aumenta sus horas de estudio semanales o su asistencia a clase).
    - **Modelo de Clasificación (`Accuracy = 91%`, `F1 = 0.88`):** Actúa como un sistema de alerta temprana para detectar perfiles en riesgo de suspender antes de la evaluación final y priorizar la asignación de tutores o clases de refuerzo.
 
-**Importancia de elegir modelos sencillos frente a algoritmos complejos en muestras medianas:**
+**Importancia de elegir modelos sencillos frente a algoritmos complejos en muestras medianas**
    - Con 1.000 registros y relaciones mayoritariamente lineales entre hábitos y calificaciones, los modelos lineales regularizados (`Lasso` y `Ridge`) superan en capacidad de generalización a algoritmos más complejos como `Random Forest`, evitando el sobreajuste y ofreciendo coeficientes directamente interpretables para el equipo docente.
 
  ## 🤝 Contribuciones
